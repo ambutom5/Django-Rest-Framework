@@ -157,12 +157,6 @@ Authorization: Basic anu:anu5
 
 
 ###
-GET http://127.0.0.1:8000/booking/
-Accept: application/json
-Authorization: Basic anu:anu5
-
-
-###
 GET http://127.0.0.1:8000/ongoing/search/?title=BKU
 Accept: application/json
 Authorization: Basic anu:anu5
@@ -176,6 +170,12 @@ Authorization: Basic anu:anu5
 
 ###
 GET http://127.0.0.1:8000/ongoing/search/?language=Malayalam
+Accept: application/json
+Authorization: Basic anu:anu5
+
+
+###
+GET http://127.0.0.1:8000/booking/
 Accept: application/json
 Authorization: Basic anu:anu5
 
