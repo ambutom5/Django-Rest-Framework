@@ -163,13 +163,24 @@ Authorization: Basic anu:anu5
 
 
 ###
-GET http://127.0.0.1:8000/ongoing/search/?genre=Drama
+GET http://127.0.0.1:8000/ongoing/search/?language=Malayalam
 Accept: application/json
 Authorization: Basic anu:anu5
 
 
 ###
 GET http://127.0.0.1:8000/ongoing/search/?language=Malayalam
+Accept: application/json
+Authorization: Basic anu:anu5
+
+###
+GET http://127.0.0.1:8000/ongoing/search/?genre=Drama&language=Malayalam
+Accept: application/json
+Authorization: Basic anu:anu5
+
+
+###
+GET http://127.0.0.1:8000/ongoing/search/?genre=Action&language=Malayalam
 Accept: application/json
 Authorization: Basic anu:anu5
 
