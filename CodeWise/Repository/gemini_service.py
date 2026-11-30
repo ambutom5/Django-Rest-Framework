@@ -3,7 +3,7 @@ from google import genai
 from google.genai import types
 import json
 
-client = genai.Client(api_key = settings.GEMINI_API_KEY)
+client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
 def evaluate_answer(question,student_answer):
     prompt = f"""
@@ -49,5 +49,6 @@ def evaluate_answer(question,student_answer):
         )
 
     )
-    feedback = json.loads(response)
+    feedback = json.loads(response.text)
     return feedback
+

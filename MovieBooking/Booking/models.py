@@ -4,10 +4,13 @@ from django.contrib.auth.models import User
 # Create your models here.
 
 class MovieDb(models.Model):
-    movie_name = models.CharField(max_length=200, unique=True)
+    title = models.CharField(max_length=200, unique=True)
+    genre = models.CharField(max_length=50)
+    language = models.CharField(max_length=50)
 
     def __str__(self):
-        return self.movie_name
+        return self.title
+    
 
 class ShowDb(models.Model):
     movie = models.ForeignKey(MovieDb,on_delete=models.CASCADE,related_name="shows")
@@ -19,7 +22,7 @@ class ShowDb(models.Model):
     available_seats = models.PositiveIntegerField()
 
     def __str__(self):
-        return f"{self.movie.movie_name} - {self.show_time}"
+        return f"{self.movie.title} - {self.show_time}"
 
 class BookingDb(models.Model):
     user = models.ForeignKey(User,on_delete=models.CASCADE,related_name="bookings")
@@ -31,8 +34,8 @@ class BookingDb(models.Model):
         constraints = [models.UniqueConstraint(fields=['user','show'],name="unique_booking")]
 
     def __str__(self):
-        return f"{self.show.movie.movie_name}-{self.show.show_time}-{self.user.username}"
+        return f"{self.show.movie.title}-{self.show.show_time}-{self.user.username}"
 
         #   Everything about the customer comes from User, and everything about the movie comes through:
-        #   booking.show.movie.movie_name
+        #   booking.show.movie.title
         #   So you wouldn't even need the separate movie foreign key either.

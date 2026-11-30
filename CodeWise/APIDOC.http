@@ -50,6 +50,22 @@ Content-Type: application/json
 
 
 ###
+POST http://127.0.0.1:8000/questions/
+Content-Type: application/json
+
+{
+    "title" : "Largest among 3 numbers",
+    "language" : "python",
+    "difficulty_level" : "easy",
+    "topic" : "arithematic",
+    "score" : 5,
+    "notes" : "Largest among 3 numbers",
+    "sample_input" : "5,10",
+    "sample_output" : "10",
+    "expected_output" : "No"
+}
+
+###
 PUT http://127.0.0.1:8000/questions/3/
 Content-Type:  application/json
 
@@ -70,7 +86,7 @@ DELETE http://127.0.0.1:8000/questions/3/
 
 
 ###
-GET http://127.0.0.1:8000/questions/4/
+GET http://127.0.0.1:8000/questions/10/
 Accept: application/json
 
 ###
@@ -108,9 +124,19 @@ Content-Type: application/json
     "owner" : "Ambu"
 }
 
+###
+POST http://127.0.0.1:8000/submissions/
+Content-Type: application/json
+
+{
+    "question_id" : 10,
+    "answer" : "a = int(input())\n b = int(input())\n print(max(a,b))",
+    "owner" : "Ambu"
+}
+
 
 ###
-GET http://127.0.0.1:8000/submissions/2/
+GET http://127.0.0.1:8000/submissions//
 Accept: application/json
 
 

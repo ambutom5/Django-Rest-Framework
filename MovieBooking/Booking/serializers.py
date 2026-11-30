@@ -31,7 +31,7 @@ class ShowSerializer(serializers.ModelSerializer):
         return ShowDb.objects.create(**validated_data)
 
 class BookingSerializer(serializers.ModelSerializer):
-    movie_name = serializers.CharField(source="show.movie.movie_name",read_only=True)
+    title = serializers.CharField(source="show.movie.title",read_only=True)
     show_time = serializers.TimeField(source="show.show_time",read_only=True)
 
     class Meta:

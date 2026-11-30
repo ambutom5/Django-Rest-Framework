@@ -12,7 +12,7 @@ from rest_framework import authentication, permissions
 class UserSignUpView(APIView):
     def post(self,request):
         form_data = request.data
-        serializer_instance = UserSerializer(data =form_data)
+        serializer_instance = UserSerializer(data=form_data)
         if serializer_instance.is_valid():
             serializer_instance.save()
             return Response({"Message":"User Created Successfully!"},status=201)
@@ -60,8 +60,19 @@ class MovieRetrieveUpdateDeleteView(APIView):
 
     def put(self,request,pk):
         form_data = request.data
+        qs = get_object_or_404(MovieDb,id=pk)
+        serializer_instance = MovieSerializer(instance=qs,data=form_data)
+        if serializer_instance.is_valid():
+            serializer_instance.save()
+            return Response(serializer_instance.data)
+        else:
+            return Response(serializer_instance.errors)
+
+
+    def patch(self,request,pk):
+        form_data = request.data
         qs = get_object_or_404(MovieDb, id=pk)
-        serializer_instance = MovieSerializer(data=form_data,instance=qs)
+        serializer_instance = MovieSerializer(qs,data=form_data,partial=True)
         if serializer_instance.is_valid():
             serializer_instance.save()
             return Response(serializer_instance.data)
@@ -112,10 +123,41 @@ class ShowRetrieveUpdateDeleteView(APIView):
         else:
             return Response(serializer_instance.errors)
 
+    def patch(self,request,pk):
+        form_data = request.data
+        qs = get_object_or_404(ShowDb,id=pk)
+        serializer_instance = ShowSerializer(qs,data=form_data,partial=True)
+        if serializer_instance.is_valid():
+            serializer_instance.save()
+            return Response(serializer_instance.data)
+        else:
+            return Response(serializer_instance.errors)
+        
+        
     def delete(self,request,pk):
         qs = get_object_or_404(ShowDb,id=pk)
         qs.delete()
         return Response({"Message":"Deleted!"})
+
+
+class MovieSearchView(APIView):
+    authentication_classes = [authentication.BasicAuthentication]
+    permission_classes = [permissions.AllowAny]
+
+    def get(self,request):
+        title = request.query_params.get("title")
+        genre = request.query_params.get("genre")
+        language = request.query_params.get("language")
+        qs = MovieDb.objects.all()
+        if title:
+            qs = qs.filter(title__icontains=title)
+        if genre:
+            qs = qs.filter(genre__icontains=genre)
+        if language:
+            qs = qs.filter(language__icontains=language)
+        serializer_instance = MovieSerializer(qs, many=True)
+        return Response(serializer_instance.data)
+
 
 
 class ShowListView(APIView):
@@ -126,6 +168,7 @@ class ShowListView(APIView):
         qs = ShowDb.objects.all()
         serializer_instance = ShowSerializer(qs,many=True)
         return Response(serializer_instance.data)
+
 
 
 class BookingListCreateView(APIView):

@@ -1,0 +1,69 @@
+###
+GET http://127.0.0.1:8000/student/
+Accept: application/json
+
+###
+POST http://127.0.0.1:8000/student/
+Content-Type:  application/json
+
+{
+    "name" : "Amy",
+    "age" : 20,
+    "email" : "amy@gmail.com",
+    "course" : "Python",
+    "place" : "Kochi"
+}
+
+###
+POST http://127.0.0.1:8000/student/
+Content-Type:  application/json
+
+{
+    "name" : "Anu",
+    "age" : 30,
+    "email" : "anu@gmail.com",
+    "course" : "Python",
+    "place" : "Kakkanad"
+
+}
+
+###
+POST http://127.0.0.1:8000/student/
+Content-Type:  application/json
+
+{
+    "name" : "Pranav",
+    "age" : 20,
+    "email" : "amy@gmail.com",
+    "course" : "Python",
+    "place" : "Kochi"
+}
+
+###
+GET http://127.0.0.1:8000/student/2/
+Accept: application/json
+
+
+###
+PUT http://127.0.0.1:8000/student/2/
+Content-Type:  application/json
+
+{
+    "name" : "Anu",
+    "age" : 35,
+    "email" : "anu@gmail.com",
+    "course" : "Python",
+    "place" : "Kakkanad"
+}
+
+###
+PATCH http://127.0.0.1:8000/student/2/
+Content-Type:  application/json
+
+{
+    "age" : 30
+}
+
+###
+DELETE  http://127.0.0.1:8000/student/3/
+

@@ -31,13 +31,28 @@ GET http://127.0.0.1:8000/movies/
 Accept: application/json
 Authorization: Basic ambutom5:Anu@mbu5
 
+
 ###
 POST http://127.0.0.1:8000/movies/
 Content-Type:  application/json
 Authorization: Basic ambutom5:Anu@mbu5
 
 {
-    "movie_name" : "BKU"
+    "title" : "BKU",
+    "genre": "Drama",
+    "language":"Malayalam"
+}
+
+
+###
+POST http://127.0.0.1:8000/movies/
+Content-Type:  application/json
+Authorization: Basic ambutom5:Anu@mbu5
+
+{
+    "title" : "Black",
+    "genre": "Action",
+    "language":"Malayalam"
 }
 
 ###
@@ -45,14 +60,40 @@ GET http://127.0.0.1:8000/movies/1/
 Accept: application/json
 Authorization: Basic ambutom5:Anu@mbu5
 
+
 ###
 PUT http://127.0.0.1:8000/movies/1/
 Content-Type:  application/json
 Authorization: Basic ambutom5:Anu@mbu5
 
 {
-    "movie_name" : "BKU"
+    "title" : "BKU",
+    "genre": "Family Drama",
+    "language":"Malayalam"
 }
+
+
+###
+PUT http://127.0.0.1:8000/movies/2/
+Content-Type:  application/json
+Authorization: Basic ambutom5:Anu@mbu5
+
+{
+    "title" : "Leo",
+    "genre": "Drama",
+    "language":"Malayalam"
+}
+
+
+###
+PATCH http://127.0.0.1:8000/movies/1/
+Content-Type:  application/json
+Authorization: Basic ambutom5:Anu@mbu5
+
+{
+    "genre" : "Family Drama!"
+}
+
 
 ###
 DELETE http://127.0.0.1:8000/movies/3/
@@ -63,6 +104,7 @@ Authorization: Basic ambutom5:Anu@mbu5
 GET http://127.0.0.1:8000/shows/
 Accept: application/json
 Authorization: Basic ambutom5:Anu@mbu5
+
 
 ###
 POST http://127.0.0.1:8000/shows/
@@ -77,10 +119,12 @@ Authorization: Basic ambutom5:Anu@mbu5
     "available_seats" : 10
 }
 
+
 ###
-GET http://127.0.0.1:8000/shows/2/
+GET http://127.0.0.1:8000/shows/1/
 Accept: application/json
 Authorization: Basic ambutom5:Anu@mbu5
+
 
 ###
 PUT http://127.0.0.1:8000/shows/1/
@@ -97,6 +141,16 @@ Authorization: Basic ambutom5:Anu@mbu5
 
 
 ###
+PATCH http://127.0.0.1:8000/shows/1/
+Content-Type:  application/json
+Authorization: Basic ambutom5:Anu@mbu5
+
+{
+    "available_seats" : 90
+}
+
+
+###
 GET http://127.0.0.1:8000/ongoing/
 Accept: application/json
 Authorization: Basic anu:anu5
@@ -107,20 +161,41 @@ GET http://127.0.0.1:8000/booking/
 Accept: application/json
 Authorization: Basic anu:anu5
 
+
+###
+GET http://127.0.0.1:8000/ongoing/search/?title=BKU
+Accept: application/json
+Authorization: Basic anu:anu5
+
+
+###
+GET http://127.0.0.1:8000/ongoing/search/?genre=Drama
+Accept: application/json
+Authorization: Basic anu:anu5
+
+
+###
+GET http://127.0.0.1:8000/ongoing/search/?language=Malayalam
+Accept: application/json
+Authorization: Basic anu:anu5
+
+
 ###
 POST http://127.0.0.1:8000/booking/
 Content-Type:  application/json
 Authorization: Basic anu:anu5
 
 {
-    "show" : 2,
+    "show" : 1,
     "seats_booked" : 5
 }
 
+
 ###
-GET http://127.0.0.1:8000/booking/2/
+GET http://127.0.0.1:8000/booking/1/
 Accept: application/json
 Authorization: Basic anu:anu5
+
 
 ###
 DELETE http://127.0.0.1:8000/booking/1/
@@ -129,11 +204,11 @@ Authorization: Basic anu:anu5
 
 
 ###
-PUT http://127.0.0.1:8000/booking/2/
+PUT http://127.0.0.1:8000/booking/1/
 Content-Type:  application/json
 Authorization: Basic anu:anu5
 
 {
-    "show" : 2,
+    "show" : 1,
     "seats_booked" : 3
 }
